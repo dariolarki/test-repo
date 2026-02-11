@@ -1,0 +1,1603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blu Olive &mdash; Mediterranean Restaurant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --blue:    #1a3a5c;
+      --blue-dark: #0f2440;
+      --olive:   #8a9a5b;
+      --olive-light: #a8b878;
+      --gold:    #c9a84c;
+      --cream:   #faf8f4;
+      --white:   #ffffff;
+      --grey-50: #f7f7f7;
+      --grey-100:#efefef;
+      --grey-600:#555555;
+      --grey-900:#1a1a1a;
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body:    'Inter', -apple-system, sans-serif;
+      --container: 1200px;
+      --section-py: 120px;
+    }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--grey-900);
+      background: var(--cream);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    .container {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ===== TYPOGRAPHY ===== */
+    .section-label {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.75rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--olive);
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--blue-dark);
+      margin-bottom: 24px;
+    }
+
+    .section-subtitle {
+      font-size: 1.1rem;
+      font-weight: 300;
+      color: var(--grey-600);
+      max-width: 560px;
+      line-height: 1.7;
+    }
+
+    /* ===== NAVIGATION ===== */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 20px 0;
+      transition: background .4s, padding .4s, box-shadow .4s;
+    }
+
+    .nav.scrolled {
+      background: rgba(255,255,255,0.97);
+      padding: 14px 0;
+      box-shadow: 0 1px 20px rgba(0,0,0,0.08);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--white);
+      transition: color .4s;
+    }
+    .nav-logo span { color: var(--olive-light); }
+    .nav.scrolled .nav-logo { color: var(--blue-dark); }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      color: rgba(255,255,255,0.85);
+      transition: color .3s;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--olive-light);
+      transition: width .3s;
+    }
+
+    .nav-links a:hover::after { width: 100%; }
+    .nav.scrolled .nav-links a { color: var(--grey-600); }
+    .nav.scrolled .nav-links a:hover { color: var(--blue-dark); }
+
+    .nav-reserve {
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 10px 24px;
+      border: 1.5px solid rgba(255,255,255,0.6);
+      border-radius: 100px;
+      color: var(--white) !important;
+      transition: all .3s;
+    }
+    .nav-reserve:hover { background: var(--white); color: var(--blue-dark) !important; }
+    .nav.scrolled .nav-reserve { border-color: var(--blue-dark); color: var(--blue-dark) !important; }
+    .nav.scrolled .nav-reserve:hover { background: var(--blue-dark); color: var(--white) !important; }
+
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .nav-toggle span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--white);
+      transition: all .3s;
+    }
+    .nav.scrolled .nav-toggle span { background: var(--blue-dark); }
+
+    /* ===== HERO ===== */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background:
+        linear-gradient(160deg, rgba(15,36,64,0.88) 0%, rgba(26,58,92,0.75) 50%, rgba(138,154,91,0.55) 100%),
+        url('https://images.unsplash.com/photo-1544025162-d76694265947?w=1920&q=80') center/cover no-repeat;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 180px;
+      background: linear-gradient(to top, var(--cream), transparent);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+      padding: 0 24px;
+    }
+
+    .hero-label {
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: 0.8rem;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--olive-light);
+      margin-bottom: 24px;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 8vw, 6rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.05;
+      margin-bottom: 24px;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--olive-light);
+    }
+
+    .hero-desc {
+      font-size: 1.15rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.8);
+      max-width: 520px;
+      margin: 0 auto 40px;
+      line-height: 1.7;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 16px 36px;
+      border-radius: 100px;
+      border: none;
+      cursor: pointer;
+      transition: all .35s;
+    }
+
+    .btn-primary {
+      background: var(--olive);
+      color: var(--white);
+    }
+    .btn-primary:hover {
+      background: var(--olive-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(138,154,91,0.35);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 1.5px solid rgba(255,255,255,0.5);
+    }
+    .btn-outline:hover {
+      background: rgba(255,255,255,0.12);
+      border-color: var(--white);
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255,255,255,0.5);
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      animation: float 3s ease-in-out infinite;
+    }
+    .scroll-indicator .line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0.4), transparent);
+    }
+    @keyframes float {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50%      { transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* ===== ABOUT ===== */
+    .about {
+      padding: var(--section-py) 0;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .about-images {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      position: relative;
+    }
+
+    .about-img {
+      border-radius: 16px;
+      overflow: hidden;
+      aspect-ratio: 3/4;
+      background: var(--grey-100);
+    }
+    .about-img:nth-child(2) { margin-top: 40px; }
+    .about-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .about-accent {
+      position: absolute;
+      bottom: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--blue-dark);
+      color: var(--white);
+      padding: 20px 32px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+    }
+    .about-accent strong {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      display: block;
+    }
+    .about-accent span {
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+      opacity: 0.8;
+    }
+
+    .about-text p {
+      color: var(--grey-600);
+      margin-bottom: 20px;
+      line-height: 1.8;
+    }
+
+    .about-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 32px;
+    }
+
+    .about-feature {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .about-feature-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(138,154,91,0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1.1rem;
+    }
+
+    .about-feature-text h4 {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+    .about-feature-text p {
+      font-size: 0.82rem;
+      color: var(--grey-600);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    /* ===== FEATURED (Horizontal Highlight) ===== */
+    .featured {
+      background: var(--blue-dark);
+      padding: 80px 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .featured::before {
+      content: '';
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: rgba(138,154,91,0.1);
+    }
+
+    .featured .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 60px;
+    }
+
+    .featured-stat {
+      text-align: center;
+      flex: 1;
+    }
+    .featured-stat .number {
+      font-family: var(--font-display);
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--olive-light);
+      line-height: 1;
+    }
+    .featured-stat .label {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.65);
+      margin-top: 8px;
+      letter-spacing: 0.5px;
+    }
+
+    .featured-divider {
+      width: 1px;
+      height: 60px;
+      background: rgba(255,255,255,0.15);
+    }
+
+    /* ===== MENU ===== */
+    .menu {
+      padding: var(--section-py) 0;
+    }
+
+    .menu-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+    .menu-header .section-subtitle {
+      margin: 0 auto;
+    }
+
+    .menu-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 48px;
+      flex-wrap: wrap;
+    }
+
+    .menu-tab {
+      padding: 10px 28px;
+      border-radius: 100px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      border: 1.5px solid var(--grey-100);
+      background: transparent;
+      cursor: pointer;
+      transition: all .3s;
+      font-family: var(--font-body);
+      color: var(--grey-600);
+    }
+    .menu-tab:hover { border-color: var(--olive); color: var(--olive); }
+    .menu-tab.active {
+      background: var(--blue-dark);
+      color: var(--white);
+      border-color: var(--blue-dark);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .menu-card {
+      display: flex;
+      gap: 20px;
+      padding: 24px;
+      background: var(--white);
+      border-radius: 16px;
+      transition: all .35s;
+      border: 1px solid transparent;
+    }
+    .menu-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.06);
+      border-color: rgba(138,154,91,0.2);
+    }
+
+    .menu-card-img {
+      width: 90px;
+      height: 90px;
+      border-radius: 12px;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: var(--grey-100);
+    }
+    .menu-card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .menu-card-info { flex: 1; }
+    .menu-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 6px;
+    }
+    .menu-card-name {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+    .menu-card-price {
+      font-weight: 600;
+      color: var(--olive);
+      font-size: 1rem;
+      white-space: nowrap;
+    }
+    .menu-card-desc {
+      font-size: 0.85rem;
+      color: var(--grey-600);
+      line-height: 1.6;
+    }
+    .menu-card-tags {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .menu-tag {
+      font-size: 0.7rem;
+      font-weight: 500;
+      padding: 3px 10px;
+      border-radius: 100px;
+      background: rgba(138,154,91,0.1);
+      color: var(--olive);
+    }
+
+    .menu-cta {
+      text-align: center;
+      margin-top: 48px;
+    }
+    .btn-dark {
+      background: var(--blue-dark);
+      color: var(--white);
+    }
+    .btn-dark:hover {
+      background: var(--blue);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(26,58,92,0.3);
+    }
+
+    /* ===== GALLERY ===== */
+    .gallery {
+      padding: var(--section-py) 0;
+      background: var(--white);
+    }
+
+    .gallery-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+    .gallery-header .section-subtitle { margin: 0 auto; }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(2, 260px);
+      gap: 16px;
+    }
+    .gallery-item {
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .6s;
+    }
+    .gallery-item:hover img { transform: scale(1.08); }
+    .gallery-item::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(15,36,64,0.5), transparent 50%);
+      opacity: 0;
+      transition: opacity .4s;
+    }
+    .gallery-item:hover::after { opacity: 1; }
+
+    .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+    .gallery-item:nth-child(4) { grid-column: span 2; }
+
+    /* ===== TESTIMONIALS ===== */
+    .testimonials {
+      padding: var(--section-py) 0;
+    }
+
+    .testimonials-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+    .testimonials-header .section-subtitle { margin: 0 auto; }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .testimonial-card {
+      background: var(--white);
+      padding: 36px;
+      border-radius: 20px;
+      border: 1px solid var(--grey-100);
+      transition: all .35s;
+    }
+    .testimonial-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 48px rgba(0,0,0,0.06);
+    }
+
+    .testimonial-stars {
+      color: var(--gold);
+      font-size: 0.9rem;
+      letter-spacing: 2px;
+      margin-bottom: 16px;
+    }
+
+    .testimonial-text {
+      font-size: 1rem;
+      line-height: 1.75;
+      color: var(--grey-600);
+      margin-bottom: 24px;
+      font-style: italic;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .testimonial-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue), var(--olive));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+    .testimonial-name { font-weight: 600; font-size: 0.9rem; }
+    .testimonial-role { font-size: 0.78rem; color: var(--grey-600); }
+
+    /* ===== RESERVATION ===== */
+    .reservation {
+      padding: var(--section-py) 0;
+      background: var(--white);
+    }
+
+    .reservation-wrapper {
+      background: linear-gradient(135deg, var(--blue-dark), var(--blue));
+      border-radius: 24px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .reservation-info {
+      padding: 60px;
+      color: var(--white);
+    }
+
+    .reservation-info .section-label { color: var(--olive-light); }
+    .reservation-info .section-title { color: var(--white); }
+
+    .reservation-info p {
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 32px;
+      line-height: 1.7;
+    }
+
+    .reservation-details {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .reservation-detail {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .reservation-detail-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .reservation-detail h4 {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+    .reservation-detail p {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.6);
+      margin: 0;
+    }
+
+    .reservation-form-wrap {
+      padding: 60px;
+      display: flex;
+      align-items: center;
+    }
+
+    .reservation-form {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group label {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: rgba(255,255,255,0.7);
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.15);
+      background: rgba(255,255,255,0.08);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      transition: all .3s;
+      outline: none;
+    }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: rgba(255,255,255,0.35);
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--olive-light);
+      background: rgba(255,255,255,0.12);
+    }
+    .form-group select option { color: var(--grey-900); }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--blue-dark);
+      width: 100%;
+      justify-content: center;
+    }
+    .btn-gold:hover {
+      background: #d4b35a;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(201,168,76,0.3);
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      background: var(--grey-900);
+      padding: 80px 0 0;
+      color: var(--white);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 60px;
+    }
+
+    .footer-brand .nav-logo { font-size: 1.8rem; margin-bottom: 16px; display: inline-block; }
+    .footer-brand p {
+      color: rgba(255,255,255,0.5);
+      font-size: 0.9rem;
+      line-height: 1.7;
+      max-width: 300px;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 12px;
+      margin-top: 24px;
+    }
+    .footer-social a {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      transition: all .3s;
+    }
+    .footer-social a:hover {
+      background: var(--olive);
+      transform: translateY(-2px);
+    }
+
+    .footer-col h4 {
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+      letter-spacing: 0.5px;
+    }
+    .footer-col ul li { margin-bottom: 12px; }
+    .footer-col ul a {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.5);
+      transition: color .3s;
+    }
+    .footer-col ul a:hover { color: var(--olive-light); }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding: 24px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.35);
+    }
+
+    /* ===== ANIMATIONS ===== */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+      .about-grid { gap: 48px; }
+      .menu-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-rows: repeat(2, 200px); }
+      .reservation-wrapper { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      :root { --section-py: 80px; }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--white);
+        flex-direction: column;
+        padding: 24px;
+        gap: 16px;
+        box-shadow: 0 12px 40px rgba(0,0,0,0.1);
+        border-radius: 0 0 16px 16px;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { color: var(--grey-900) !important; }
+      .nav-reserve { border-color: var(--blue-dark) !important; color: var(--blue-dark) !important; }
+      .nav-toggle { display: flex; }
+
+      .about-grid { grid-template-columns: 1fr; }
+      .about-images { max-width: 400px; }
+      .about-features { grid-template-columns: 1fr; }
+
+      .featured .container { flex-direction: column; gap: 32px; }
+      .featured-divider { width: 60px; height: 1px; }
+
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: repeat(3, 180px);
+      }
+      .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 1; }
+      .gallery-item:nth-child(4) { grid-column: span 1; }
+
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .reservation-info, .reservation-form-wrap { padding: 36px; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav class="nav" id="nav">
+    <div class="container">
+      <a href="#" class="nav-logo">Blu <span>Olive</span></a>
+      <div class="nav-links" id="navLinks">
+        <a href="#about">Our Story</a>
+        <a href="#menu">Menu</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#testimonials">Reviews</a>
+        <a href="#reservation" class="nav-reserve">Reserve a Table</a>
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="hero">
+    <div class="hero-content fade-in">
+      <p class="hero-label">Family-Owned Since 1998</p>
+      <h1 class="hero-title">The Art of<br><em>Mediterranean</em><br>Dining</h1>
+      <p class="hero-desc">Fresh ingredients, time-honored recipes, and warm hospitality &mdash; a taste of the Mediterranean brought to your table.</p>
+      <div class="hero-btns">
+        <a href="#menu" class="btn btn-primary">Explore Our Menu</a>
+        <a href="#reservation" class="btn btn-outline">Make a Reservation</a>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <span>Scroll</span>
+      <div class="line"></div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-images fade-in">
+          <div class="about-img">
+            <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80" alt="Restaurant interior">
+          </div>
+          <div class="about-img">
+            <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?w=600&q=80" alt="Chef preparing food">
+          </div>
+          <div class="about-accent">
+            <strong>25+</strong>
+            <span>Years of Tradition</span>
+          </div>
+        </div>
+        <div class="about-text fade-in">
+          <p class="section-label">Our Story</p>
+          <h2 class="section-title">Where Family Recipes Meet Modern Craft</h2>
+          <p>Blu Olive was born from a family dream &mdash; to share the vibrant, sun-soaked flavors of the Mediterranean with our community. What started as a small kitchen with our grandmother's recipes has grown into a beloved dining destination.</p>
+          <p>Every dish is crafted with imported olive oils, hand-picked herbs, and the freshest seasonal produce. We believe that great food brings people together, and every meal at Blu Olive is an invitation to gather, celebrate, and savor.</p>
+          <div class="about-features">
+            <div class="about-feature">
+              <div class="about-feature-icon">&#127807;</div>
+              <div class="about-feature-text">
+                <h4>Farm to Table</h4>
+                <p>Locally sourced seasonal ingredients</p>
+              </div>
+            </div>
+            <div class="about-feature">
+              <div class="about-feature-icon">&#127860;</div>
+              <div class="about-feature-text">
+                <h4>Family Recipes</h4>
+                <p>Three generations of tradition</p>
+              </div>
+            </div>
+            <div class="about-feature">
+              <div class="about-feature-icon">&#127863;</div>
+              <div class="about-feature-text">
+                <h4>Curated Wines</h4>
+                <p>Mediterranean wine selection</p>
+              </div>
+            </div>
+            <div class="about-feature">
+              <div class="about-feature-icon">&#11088;</div>
+              <div class="about-feature-text">
+                <h4>Award Winning</h4>
+                <p>Recognized culinary excellence</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FEATURED STATS ===== -->
+  <section class="featured">
+    <div class="container">
+      <div class="featured-stat fade-in">
+        <div class="number">25+</div>
+        <div class="label">Years Serving</div>
+      </div>
+      <div class="featured-divider"></div>
+      <div class="featured-stat fade-in">
+        <div class="number">180+</div>
+        <div class="label">Menu Creations</div>
+      </div>
+      <div class="featured-divider"></div>
+      <div class="featured-stat fade-in">
+        <div class="number">50K+</div>
+        <div class="label">Happy Guests</div>
+      </div>
+      <div class="featured-divider"></div>
+      <div class="featured-stat fade-in">
+        <div class="number">4.9</div>
+        <div class="label">Average Rating</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MENU ===== -->
+  <section class="menu" id="menu">
+    <div class="container">
+      <div class="menu-header fade-in">
+        <p class="section-label">Our Menu</p>
+        <h2 class="section-title">Crafted with Passion</h2>
+        <p class="section-subtitle">Each dish tells a story of Mediterranean heritage, prepared with the finest ingredients and served with love.</p>
+      </div>
+
+      <div class="menu-tabs fade-in">
+        <button class="menu-tab active" data-category="starters">Starters</button>
+        <button class="menu-tab" data-category="mains">Main Courses</button>
+        <button class="menu-tab" data-category="seafood">Seafood</button>
+        <button class="menu-tab" data-category="desserts">Desserts</button>
+      </div>
+
+      <div class="menu-grid" id="menuGrid">
+        <!-- Starters -->
+        <div class="menu-card fade-in" data-category="starters">
+          <div class="menu-card-img">
+            <img src="https://images.unsplash.com/photo-1541014741259-de529411b96a?w=300&q=80" alt="Mezze Platter">
+          </div>
+          <div class="menu-card-info">
+            <div class="menu-card-top">
+              <span class="menu-card-name">Mezze Platter</span>
+              <span class="menu-card-price">$18</span>
+            </div>
+            <p class="menu-card-desc">Hummus, baba ganoush, tzatziki, warm pita, and marinated olives.</p>
+            <div class="menu-card-tags"><span class="menu-tag">Vegetarian</span><span class="menu-tag">Shareable</span></div>
+          </div>
+        </div>
+        <div class="menu-card fade-in" data-category="starters">
+          <div class="menu-card-img">
+            <img src="https://images.unsplash.com/photo-1599021456807-25db79400c28?w=300&q=80" alt="Grilled Halloumi">
+          </div>
+          <div class="menu-card-info">
+            <div class="menu-card-top">
+              <span class="menu-card-name">Grilled Halloumi</span>
+              <span class="menu-card-price">$14</span>
+            </div>
+            <p class="menu-card-desc">Golden halloumi with roasted peppers, arugula, and honey drizzle.</p>
+            <div class="menu-card-tags"><span class="menu-tag">Vegetarian</span></div>
+          </div>
+        </div>
+        <div class="menu-card fade-in" data-category="starters">
+          <div class="menu-card-img">
+            <img src="https://images.unsplash.com/photo-1626200419199-391ae4be7a41?w=300&q=80" alt="Calamari Fritti">
+          </div>
+          <div class="menu-card-info">
+            <div class="menu-card-top">
+              <span class="menu-card-name">Calamari Fritti</span>
+              <span class="menu-card-price">$16</span>
+            </div>
+            <p class="menu-card-desc">Lightly breaded calamari with lemon aioli and marinara dipping sauce.</p>
+            <div class="menu-card-tags"><span class="menu-tag">Signature</span></div>
+          </div>
+        </div>
+        <div class="menu-card fade-in" data-category="starters">
+          <div class="menu-card-img">
+            <img src="https://images.unsplash.com/photo-1505253716362-afaea1d3d1af?w=300&q=80" alt="Fattoush Salad">
+          </div>
+          <div class="menu-card-info">
+            <div class="menu-card-top">
+              <span class="menu-card-name">Fattoush Salad</span>
+              <span class="menu-card-price">$13</span>
+            </div>
+            <p class="menu-card-desc">Crispy pita chips, fresh vegetables, sumac dressing, and pomegranate seeds.</p>
+            <div class="menu-card-tags"><span class="menu-tag">Vegan</span><span class="menu-tag">Fresh</span></div>
+          </div>
+        </div>
+
+        <!-- Mains -->
+        <div class="menu-card fade-in" data-category="mains" style="display:none;">
+          <div class="menu-card-img">
+            <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=300&q=80" alt="Lamb Kofta">
+          </div>
+          <div class="menu-card-info">
+            <div class="menu-card-top">
+              <span class="menu-card-name">Lamb Kofta</span>
+              <span class="menu-card-price">$28</span>
+            </div>
+            <p class="menu-card-desc">Spiced lamb skewers with saffron rice, grilled vegetables, and yogurt sauce.</p>
+            <div class="menu-card-tags"><span class="menu-tag">Chef's Pick</span></div>
+          </div>
+        </div>
+        <div class="menu-card fade-in" data-category="mains" style="display:none;">
+          <div class="menu-card-img">
+            <img src="https://images.unsplash.com/photo-1632778149955-e80f8ceca2e8?w=300&q=80" alt="Chicken Shawarma">
+          </div>
+          <div class="menu-card-info">
+            <div class="menu-card-top">
+              <span class="menu-card-name">Chicken Shawarma</span>
+              <span class="menu-card-price">$24</span>
+            </div>
+            <p class="menu-card-desc">Slow-roasted chicken with garlic sauce, pickled turnips, and warm flatbread.</p>
+            <div class="menu-card-tags"><span class="menu-tag">Popular</span></div>
+          </div>
+        </div>
+        <div class="menu-card fade-in" data-category="mains" style="display:none;">
+          <div class="menu-card-img">
+            <img src="https://images.unsplash.com/photo-1574894709920-11b28e7367e3?w=300&q=80" alt="Moussaka">
+          </div>
+          <div class="menu-card-info">
+            <div class="menu-card-top">
+              <span class="menu-card-name">Moussaka</span>
+              <span class="menu-card-price">$22</span>
+            </div>
+            <p class="menu-card-desc">Layered eggplant, spiced beef, and creamy b&eacute;chamel, baked golden.</p>
+            <div class="menu-card-tags"><span class="menu-tag">Classic</span></div>
+          </div>
+        </div>
+        <div class="menu-card fade-in" data-category="mains" style="display:none;">
+          <div class="menu-card-img">
+            <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=300&q=80" alt="Wood-Fired Flatbread">
+          </div>
+          <div class="menu-card-info">
+            <div class="menu-card-top">
+              <span class="menu-card-name">Wood-Fired Flatbread</span>
+              <span class="menu-card-price">$19</span>
+            </div>
+            <p class="menu-card-desc">Za'atar, mozzarella, cherry tomatoes, fresh basil, and olive oil.</p>
+            <div class="menu-card-tags"><span class="menu-tag">Vegetarian</span></div>
+          </div>
+        </div>
+
+        <!-- Seafood -->
+        <div class="menu-card fade-in" data-category="seafood" style="display:none;">
+          <div class="menu-card-img">
+            <img src="https://images.unsplash.com/photo-1534604973900-c43ab4c2e0ab?w=300&q=80" alt="Grilled Branzino">
+          </div>
+          <div class="menu-card-info">
+            <div class="menu-card-top">
+              <span class="menu-card-name">Grilled Branzino</span>
+              <span class="menu-card-price">$32</span>
+            </div>
+            <p class="menu-card-desc">Whole branzino with lemon, capers, herbs, and roasted fingerling potatoes.</p>
+            <div class="menu-card-tags"><span class="menu-tag">Signature</span><span class="menu-tag">Gluten-Free</span></div>
+          </div>
+        </div>
+        <div class="menu-card fade-in" data-category="seafood" style="display:none;">
+          <div class="menu-card-img">
+            <img src="https://images.unsplash.com/photo-1563379926898-05f4575a45d8?w=300&q=80" alt="Shrimp Saganaki">
+          </div>
+          <div class="menu-card-info">
+            <div class="menu-card-top">
+              <span class="menu-card-name">Shrimp Saganaki</span>
+              <span class="menu-card-price">$26</span>
+            </div>
+            <p class="menu-card-desc">Jumbo shrimp in tomato sauce with feta, ouzo, and crusty bread.</p>
+            <div class="menu-card-tags"><span class="menu-tag">Chef's Pick</span></div>
+          </div>
+        </div>
+        <div class="menu-card fade-in" data-category="seafood" style="display:none;">
+          <div class="menu-card-img">
+            <img src="https://images.unsplash.com/photo-1559737558-2f5a35f4523b?w=300&q=80" alt="Seafood Risotto">
+          </div>
+          <div class="menu-card-info">
+            <div class="menu-card-top">
+              <span class="menu-card-name">Seafood Risotto</span>
+              <span class="menu-card-price">$29</span>
+            </div>
+            <p class="menu-card-desc">Creamy arborio with mussels, clams, shrimp, and saffron threads.</p>
+            <div class="menu-card-tags"><span class="menu-tag">Popular</span></div>
+          </div>
+        </div>
+        <div class="menu-card fade-in" data-category="seafood" style="display:none;">
+          <div class="menu-card-img">
+            <img src="https://images.unsplash.com/photo-1485921325833-c519f76c4927?w=300&q=80" alt="Mediterranean Octopus">
+          </div>
+          <div class="menu-card-info">
+            <div class="menu-card-top">
+              <span class="menu-card-name">Charred Octopus</span>
+              <span class="menu-card-price">$27</span>
+            </div>
+            <p class="menu-card-desc">Tender octopus with olive oil, oregano, lemon, and roasted potatoes.</p>
+            <div class="menu-card-tags"><span class="menu-tag">Gluten-Free</span></div>
+          </div>
+        </div>
+
+        <!-- Desserts -->
+        <div class="menu-card fade-in" data-category="desserts" style="display:none;">
+          <div class="menu-card-img">
+            <img src="https://images.unsplash.com/photo-1519676867240-f03562e64548?w=300&q=80" alt="Baklava">
+          </div>
+          <div class="menu-card-info">
+            <div class="menu-card-top">
+              <span class="menu-card-name">Honey Baklava</span>
+              <span class="menu-card-price">$12</span>
+            </div>
+            <p class="menu-card-desc">Layers of phyllo dough, pistachios, walnuts, and orange blossom honey.</p>
+            <div class="menu-card-tags"><span class="menu-tag">Classic</span></div>
+          </div>
+        </div>
+        <div class="menu-card fade-in" data-category="desserts" style="display:none;">
+          <div class="menu-card-img">
+            <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=300&q=80" alt="Panna Cotta">
+          </div>
+          <div class="menu-card-info">
+            <div class="menu-card-top">
+              <span class="menu-card-name">Rose Panna Cotta</span>
+              <span class="menu-card-price">$11</span>
+            </div>
+            <p class="menu-card-desc">Silky vanilla panna cotta with rosewater, pistachios, and berry compote.</p>
+            <div class="menu-card-tags"><span class="menu-tag">Gluten-Free</span></div>
+          </div>
+        </div>
+        <div class="menu-card fade-in" data-category="desserts" style="display:none;">
+          <div class="menu-card-img">
+            <img src="https://images.unsplash.com/photo-1571115177098-24ec42ed204d?w=300&q=80" alt="Kunafa">
+          </div>
+          <div class="menu-card-info">
+            <div class="menu-card-top">
+              <span class="menu-card-name">Kunafa</span>
+              <span class="menu-card-price">$14</span>
+            </div>
+            <p class="menu-card-desc">Crispy shredded pastry with melted cheese, sugar syrup, and crushed pistachios.</p>
+            <div class="menu-card-tags"><span class="menu-tag">Signature</span></div>
+          </div>
+        </div>
+        <div class="menu-card fade-in" data-category="desserts" style="display:none;">
+          <div class="menu-card-img">
+            <img src="https://images.unsplash.com/photo-1560008581-09826d1de69e?w=300&q=80" alt="Turkish Coffee">
+          </div>
+          <div class="menu-card-info">
+            <div class="menu-card-top">
+              <span class="menu-card-name">Turkish Coffee & Dates</span>
+              <span class="menu-card-price">$9</span>
+            </div>
+            <p class="menu-card-desc">Traditional sand-brewed coffee served with Medjool dates and dark chocolate.</p>
+            <div class="menu-card-tags"><span class="menu-tag">Vegan</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-cta fade-in">
+        <a href="#" class="btn btn-dark">View Full Menu (PDF)</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== GALLERY ===== -->
+  <section class="gallery" id="gallery">
+    <div class="container">
+      <div class="gallery-header fade-in">
+        <p class="section-label">Gallery</p>
+        <h2 class="section-title">A Glimpse Inside</h2>
+        <p class="section-subtitle">From our kitchen to your table &mdash; every moment at Blu Olive is crafted to be memorable.</p>
+      </div>
+      <div class="gallery-grid fade-in">
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=900&q=80" alt="Restaurant dining room">
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=80" alt="Plated dish">
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=600&q=80" alt="Bar area">
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?w=900&q=80" alt="Outdoor patio">
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=600&q=80" alt="Chef at work">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIALS ===== -->
+  <section class="testimonials" id="testimonials">
+    <div class="container">
+      <div class="testimonials-header fade-in">
+        <p class="section-label">What People Say</p>
+        <h2 class="section-title">Loved by Our Guests</h2>
+        <p class="section-subtitle">Don't just take our word for it &mdash; hear from the people who make Blu Olive their home away from home.</p>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card fade-in">
+          <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="testimonial-text">"An absolutely magical dining experience. The lamb kofta transported me straight to the Mediterranean coast. We've been coming here every anniversary for the past five years."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">MR</div>
+            <div>
+              <div class="testimonial-name">Maria R.</div>
+              <div class="testimonial-role">Regular Guest</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card fade-in">
+          <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="testimonial-text">"The freshest seafood I've ever had outside of Greece. The grilled branzino is a masterpiece, and the wine pairing recommendations were spot-on. Truly exceptional."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">JT</div>
+            <div>
+              <div class="testimonial-name">James T.</div>
+              <div class="testimonial-role">Food Critic</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card fade-in">
+          <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="testimonial-text">"We hosted our daughter's rehearsal dinner here and it was perfect. The private dining room, the custom menu, the incredible service &mdash; everything was beyond our expectations."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">SK</div>
+            <div>
+              <div class="testimonial-name">Sarah K.</div>
+              <div class="testimonial-role">Event Host</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== RESERVATION ===== -->
+  <section class="reservation" id="reservation">
+    <div class="container">
+      <div class="reservation-wrapper fade-in">
+        <div class="reservation-info">
+          <p class="section-label">Reservations</p>
+          <h2 class="section-title">Reserve Your Table</h2>
+          <p>Join us for an unforgettable Mediterranean dining experience. For parties larger than 8, please call us directly.</p>
+          <div class="reservation-details">
+            <div class="reservation-detail">
+              <div class="reservation-detail-icon">&#128205;</div>
+              <div>
+                <h4>Location</h4>
+                <p>742 Olive Street, Downtown</p>
+              </div>
+            </div>
+            <div class="reservation-detail">
+              <div class="reservation-detail-icon">&#128337;</div>
+              <div>
+                <h4>Hours</h4>
+                <p>Tue&ndash;Thu: 5pm&ndash;10pm<br>Fri&ndash;Sat: 5pm&ndash;11pm<br>Sun: 4pm&ndash;9pm</p>
+              </div>
+            </div>
+            <div class="reservation-detail">
+              <div class="reservation-detail-icon">&#128222;</div>
+              <div>
+                <h4>Contact</h4>
+                <p>(555) 234-5678<br>hello@bluolive.com</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="reservation-form-wrap">
+          <form class="reservation-form" id="reservationForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" placeholder="Your name" required>
+              </div>
+              <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" placeholder="you@example.com" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="date">Date</label>
+                <input type="date" id="date" required>
+              </div>
+              <div class="form-group">
+                <label for="time">Time</label>
+                <select id="time" required>
+                  <option value="">Select time</option>
+                  <option>5:00 PM</option>
+                  <option>5:30 PM</option>
+                  <option>6:00 PM</option>
+                  <option>6:30 PM</option>
+                  <option>7:00 PM</option>
+                  <option>7:30 PM</option>
+                  <option>8:00 PM</option>
+                  <option>8:30 PM</option>
+                  <option>9:00 PM</option>
+                  <option>9:30 PM</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="guests">Guests</label>
+                <select id="guests" required>
+                  <option value="">Party size</option>
+                  <option>1 Guest</option>
+                  <option>2 Guests</option>
+                  <option>3 Guests</option>
+                  <option>4 Guests</option>
+                  <option>5 Guests</option>
+                  <option>6 Guests</option>
+                  <option>7 Guests</option>
+                  <option>8 Guests</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="occasion">Occasion</label>
+                <select id="occasion">
+                  <option value="">Select (optional)</option>
+                  <option>Birthday</option>
+                  <option>Anniversary</option>
+                  <option>Date Night</option>
+                  <option>Business Dinner</option>
+                  <option>Other</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="notes">Special Requests</label>
+              <textarea id="notes" placeholder="Allergies, dietary requirements, seating preferences..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-gold">Request Reservation</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="nav-logo">Blu <span>Olive</span></a>
+          <p>A family-owned Mediterranean restaurant dedicated to bringing the warmth and flavor of the coast to every plate.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="Instagram">&#9737;</a>
+            <a href="#" aria-label="Facebook">f</a>
+            <a href="#" aria-label="Twitter">&#120143;</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Navigate</h4>
+          <ul>
+            <li><a href="#about">Our Story</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#testimonials">Reviews</a></li>
+            <li><a href="#reservation">Reservations</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Hours</h4>
+          <ul>
+            <li><a href="#">Tue&ndash;Thu: 5&ndash;10pm</a></li>
+            <li><a href="#">Fri&ndash;Sat: 5&ndash;11pm</a></li>
+            <li><a href="#">Sunday: 4&ndash;9pm</a></li>
+            <li><a href="#">Monday: Closed</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="#">742 Olive Street</a></li>
+            <li><a href="#">Downtown District</a></li>
+            <li><a href="tel:5552345678">(555) 234-5678</a></li>
+            <li><a href="mailto:hello@bluolive.com">hello@bluolive.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Blu Olive Mediterranean Restaurant. All rights reserved.</span>
+        <span>Crafted with love &amp; olive oil</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== JAVASCRIPT ===== -->
+  <script>
+    // --- Navbar scroll effect ---
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // --- Mobile nav toggle ---
+    const navToggle = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
+    navToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+    // Close mobile nav on link click
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+
+    // --- Menu tab filtering ---
+    const tabs = document.querySelectorAll('.menu-tab');
+    const menuCards = document.querySelectorAll('.menu-card');
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        const category = tab.dataset.category;
+
+        menuCards.forEach(card => {
+          if (card.dataset.category === category) {
+            card.style.display = 'flex';
+            // Re-trigger fade-in
+            card.classList.remove('visible');
+            requestAnimationFrame(() => card.classList.add('visible'));
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // --- Scroll reveal animations ---
+    const fadeEls = document.querySelectorAll('.fade-in');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+    fadeEls.forEach(el => observer.observe(el));
+
+    // --- Reservation form ---
+    document.getElementById('reservationForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const btn = e.target.querySelector('button[type="submit"]');
+      const originalText = btn.textContent;
+      btn.textContent = 'Reservation Requested!';
+      btn.style.background = '#8a9a5b';
+      setTimeout(() => {
+        btn.textContent = originalText;
+        btn.style.background = '';
+        e.target.reset();
+      }, 3000);
+    });
+
+    // --- Set minimum date to today ---
+    const dateInput = document.getElementById('date');
+    const today = new Date().toISOString().split('T')[0];
+    dateInput.setAttribute('min', today);
+  </script>
+
+</body>
+</html>
